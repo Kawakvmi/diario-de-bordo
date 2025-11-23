@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#0a84ff" />
+
+  <title>Diário de Bordo</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-left">
+      <h1>Diário de Bordo</h1>
+      <p>Registre suas atividades diárias.</p>
+    </div>
+
+    <button id="installBtn" class="install-btn hidden" aria-label="Instalar app">
+      Instalar App
+    </button>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Nova entrada</h2>
+
+      <form id="entryForm" class="form">
+        <label>
+          Título
+          <input type="text" id="title" placeholder="Ex.: Estudo de PWA" required />
+        </label>
+
+        <label>
+          Descrição
+          <textarea id="description" placeholder="O que você fez hoje?" rows="4" required></textarea>
+        </label>
+
+        <label>
+          Data
+          <input type="date" id="date" required />
+        </label>
+
+        <button type="submit" class="primary-btn">Adicionar</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="list-header">
+        <h2>Entradas registradas</h2>
+        <button id="clearAllBtn" class="danger-btn outline">Limpar tudo</button>
+      </div>
+
+      <ul id="entriesList" class="entries-list"></ul>
+
+      <p id="emptyState" class="empty-state">
+        Nenhuma entrada ainda. Comece adicionando a primeira 👆
+      </p>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <small>Diário de Bordo PWA • Offline • localStorage</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
